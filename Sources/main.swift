@@ -993,6 +993,12 @@ final class Steuerung: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
+    // Klick aufs Dock-Symbol: Blase öffnen wie im Menü
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !panel.isVisible { oeffnen(zuhoeren: false) }
+        return false
+    }
+
     // Menüleiste
     func baueMenue() {
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -1317,5 +1323,5 @@ if NSRunningApplication.runningApplications(withBundleIdentifier: eigene).filter
 let app = NSApplication.shared
 let steuerung = Steuerung()
 app.delegate = steuerung
-app.setActivationPolicy(.accessory)
+app.setActivationPolicy(.regular)
 app.run()

@@ -24,6 +24,8 @@ mkdir -p "$APP/Contents/MacOS"
 swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos14.0" \
   -o "$APP/Contents/MacOS/$NAME" Sources/*.swift
 cp Info.plist "$APP/Contents/Info.plist"
+mkdir -p "$APP/Contents/Resources"
+cp Pointy.icns "$APP/Contents/Resources/Pointy.icns"
 codesign --force --sign "$SIGN_ID" --identifier "$KENNUNG" "$APP"
 echo "gebaut: $APP"
 [[ "$1" == "--nur-bauen" ]] && exit 0

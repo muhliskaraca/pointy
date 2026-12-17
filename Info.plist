@@ -19,7 +19,9 @@
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>LSUIElement</key>
-	<true/>
+	<false/>
+	<key>CFBundleIconFile</key>
+	<string>Pointy</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Damit du deine Anweisung sagen kannst, statt sie zu tippen.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
